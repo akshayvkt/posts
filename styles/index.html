@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Ten animation styles Claude made in code, with the exact prompt for each. Copy one, paste it into Claude, make your own.">
+<meta name="theme-color" content="#0b0c0e">
+<link rel="canonical" href="https://akshaychintalapati.com/posts/styles/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://akshaychintalapati.com/posts/styles/">
+<meta property="og:title" content="10 animation styles you can ask Claude for">
+<meta property="og:description" content="The exact prompt for each style. Copy one, paste it into Claude, make your own.">
+<meta property="og:image" content="https://akshaychintalapati.com/posts/styles/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-61SVW4TL71"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-61SVW4TL71');</script>
+<title>10 animation styles you can ask Claude for</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* One deliberate look: a dark screening room, so the ten scenes carry the colour.
+   The accent is the character's mustard hoodie. */
+:root{
+  --bg:#0b0c0e; --surface:#14161a; --surface-2:#1b1e23; --line:rgba(236,238,242,.10); --line-2:rgba(236,238,242,.18);
+  --ink:#eceef2; --muted:#9298a3; --dim:#60666f; --mustard:#e9b52f; --mustard-ink:#191305; --mark:rgba(233,181,47,.16);
+  --serif:"Newsreader",ui-serif,Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-weight:400;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,5.9vw,86px);line-height:.96;letter-spacing:-.025em}
+h1 em,h2 em{font-style:italic;color:var(--mustard)}
+h2{font-size:clamp(36px,4.4vw,60px);line-height:1;letter-spacing:-.02em}
+p{margin:0}
+.lede{font-size:clamp(18px,1.5vw,21px);color:var(--muted);max-width:36ch;line-height:1.45}
+
+/* buttons: one pair */
+.btn{font:500 14px/1 var(--mono);letter-spacing:.04em;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:46px;padding:0 20px;border-radius:10px;cursor:pointer;text-decoration:none;
+  transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .12s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.pick button:focus-visible,select:focus-visible,.media:focus-visible{outline:2px solid var(--mustard);outline-offset:3px}
+.btn-main{background:var(--mustard);color:var(--mustard-ink);border:1px solid var(--mustard)}
+.btn-main:hover{background:#f4c445;border-color:#f4c445}
+.btn-quiet{background:transparent;color:var(--ink);border:1px solid var(--line-2)}
+.btn-quiet:hover{background:var(--surface-2);border-color:rgba(236,238,242,.32)}
+.btn.ok{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn svg{width:15px;height:15px;flex:none}
+
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;padding-block:56px}
+.hero-copy{display:flex;flex-direction:column;gap:28px}
+.hero-copy .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+.monitor{display:flex;flex-direction:column;gap:14px;min-width:0}
+.screen{position:relative;aspect-ratio:1;max-width:100%;border-radius:14px;overflow:hidden;background:var(--surface)}
+.screen video,.screen img{display:block;width:100%;height:100%;object-fit:cover}
+.readout{display:flex;align-items:baseline;gap:14px}
+.readout .num{font:500 13px var(--mono);color:var(--dim);min-width:2ch}
+.readout .name{font-size:26px;line-height:1.1;flex:1;min-width:0}
+.readout .tc{font:400 13px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.toggle{width:36px;height:36px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;align-self:center}
+.toggle:hover{background:var(--surface-2)}
+.toggle svg{width:14px;height:14px}
+
+/* the shared timeline, drawn like an exposure sheet */
+.sheet{position:relative;padding-top:2px}
+.beats{display:flex;gap:3px}
+.beat{flex:var(--w) 1 0;min-width:0;border-top:2px solid var(--line-2);padding-top:8px;font:400 11px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);white-space:nowrap;overflow:hidden;transition:color .2s,border-color .2s}
+.beat span{display:block;color:var(--dim);font-size:10px;margin-top:3px;letter-spacing:.02em;text-transform:none;font-variant-numeric:tabular-nums}
+.beat.on{border-color:var(--ink);color:var(--ink)}
+.ticks{position:absolute;left:0;right:0;top:-6px;height:6px;display:flex;justify-content:space-between;pointer-events:none}
+.ticks i{width:1px;height:6px;background:var(--line-2)}
+.head{position:absolute;top:-10px;height:16px;width:2px;background:var(--mustard);left:0;transform:translateX(-1px);border-radius:1px}
+
+/* styles */
+section{padding-block:clamp(72px,10vw,140px)}
+.sec-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,80px);align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.sec-head p{color:var(--muted);max-width:44ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,6vw,80px) clamp(24px,3vw,40px)}
+.tile{display:flex;flex-direction:column;gap:18px;min-width:0}
+.media{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--surface);border:0;padding:0;cursor:pointer}
+.media video{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.media:hover video{transform:scale(1.025)}
+.tile-top{display:flex;align-items:baseline;gap:14px}
+.tile-top .num{font:500 13px var(--mono);color:var(--dim)}
+.tile-top h3{font-size:clamp(28px,2.4vw,34px);line-height:1.05;letter-spacing:-.01em;flex:1;min-width:0}
+.tile-top .kind{font:400 12px var(--mono);letter-spacing:.08em;color:var(--dim)}
+.tile p{color:var(--muted);font-size:17px;max-width:46ch}
+.tile .btn{align-self:flex-start}
+.tile .own{margin:0;white-space:pre-wrap;word-break:break-word;max-height:300px;overflow:auto;background:var(--surface);border-radius:12px;padding:16px;font:400 13px/1.7 var(--mono);color:#c9cdd4}
+
+/* prompt */
+.prompt{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:start}
+.pick{position:sticky;top:32px;display:flex;flex-direction:column;gap:2px}
+.pick .label{margin-bottom:14px}
+.pick button{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--dim);font:400 22px/1.2 var(--serif);transition:color .2s}
+.pick button .n{font:400 12px var(--mono);min-width:2ch}
+.pick button:hover{color:var(--ink)}
+.pick button[aria-pressed="true"]{color:var(--ink)}
+.pick button[aria-pressed="true"]::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--mustard);margin-left:auto;align-self:center}
+.pick-select{display:none}
+select{width:100%;min-height:48px;background:var(--surface);color:var(--ink);border:1px solid var(--line-2);border-radius:10px;padding:0 14px;font:400 19px var(--serif)}
+.doc{background:var(--surface);border-radius:14px;overflow:hidden;min-width:0}
+.doc-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 14px 14px 24px;border-bottom:1px solid var(--line)}
+.doc pre{margin:0;padding:24px;white-space:pre-wrap;word-break:break-word;font:400 14px/1.75 var(--mono);color:#c9cdd4}
+.doc mark{background:var(--mark);color:var(--ink);border-radius:3px;padding:1px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* follow-ups */
+.next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4vw,56px)}
+.quote{display:flex;flex-direction:column;gap:22px;border-top:1px solid var(--line-2);padding-top:24px;min-width:0}
+.quote .when{color:var(--muted);font-size:17px}
+.quote blockquote{margin:0;font-size:clamp(24px,2.3vw,30px);line-height:1.25;font-style:italic;letter-spacing:-.005em}
+.quote .btn{align-self:flex-start}
+
+footer{border-top:1px solid var(--line);padding-block:28px 44px;font:400 12px/1.6 var(--mono);color:var(--dim);letter-spacing:.02em}
+
+/* entrance, once */
+@media (prefers-reduced-motion:no-preference){
+  [data-enter]{opacity:0;transform:translateY(14px);animation:enter .9s var(--ease) forwards}
+  [data-enter="2"]{animation-delay:.12s}
+  @keyframes enter{to{opacity:1;transform:none}}
+}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:0;padding-block:40px 24px;gap:36px}
+  .sec-head{grid-template-columns:1fr;gap:16px}
+  .prompt{grid-template-columns:1fr;gap:20px}
+  .pick{position:static}
+  .pick-list{display:none}
+  .pick-select{display:block}
+  .next{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .grid{grid-template-columns:1fr}
+  .btn{width:100%}
+  .tile .btn,.quote .btn{align-self:stretch}
+  .doc pre{padding:18px;font-size:13px}
+  .doc-bar{padding-left:18px}
+  .doc-bar .btn{width:auto}
+}
+</style>
+</head>
+<body>
+
+
+<main class="wrap">
+  <header class="hero">
+    <div class="hero-copy" data-enter>
+      <div class="label">The prompt behind the video</div>
+      <h1>Ten animation styles you can <em>ask Claude for.</em></h1>
+      <p class="lede">Claude wrote every one of these in code. Same room, same kid, same ten seconds. Copy a style, paste it into Claude, and make your own.</p>
+      <div class="actions"><a class="btn btn-main" href="#styles" id="go">Pick a style</a></div>
+    </div>
+    <div class="monitor" data-enter="2">
+      <div class="screen"><video id="hero" src="vid/hero.mp4" poster="img/roblox.jpg" muted loop playsinline autoplay preload="auto" aria-label="The same scene switching between all ten styles, one per second"></video></div>
+      <div class="readout">
+        <span class="num" id="hnum">01</span><span class="name" id="hname">Roblox style</span>
+        <span class="tc" id="htc">00:00:00</span>
+        <button class="toggle" id="htoggle" aria-label="Pause"><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3" height="10" rx="1"/><rect x="8" y="2" width="3" height="10" rx="1"/></svg></button>
+      </div>
+      <div class="sheet" aria-hidden="true">
+        <div class="ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="beats">
+          <div class="beat" style="--w:2" data-a="0" data-b="2">Idle<span>0–2s</span></div>
+          <div class="beat" style="--w:2" data-a="2" data-b="4">Wave<span>2–4s</span></div>
+          <div class="beat" style="--w:1" data-a="4" data-b="5">!<span>4–5</span></div>
+          <div class="beat" style="--w:2.5" data-a="5" data-b="7.5">Laugh<span>5–7.5s</span></div>
+          <div class="beat" style="--w:2.5" data-a="7.5" data-b="10">Settle<span>7.5–10s</span></div>
+        </div>
+        <div class="head" id="head"></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="styles">
+    <div class="sec-head">
+      <h2>Pick a <em>style</em></h2>
+      <p>Every style is the same prompt with one line swapped. The character hits the same beat at the same second in all ten, so they cut together.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="prompt">
+    <div class="sec-head">
+      <h2>The <em>prompt</em></h2>
+      <p>The brief I gave Claude, trimmed to run as one file. The highlighted line is the only part that changes.</p>
+    </div>
+    <div class="prompt">
+      <div class="pick">
+        <div class="label">Style</div>
+        <div class="pick-list" id="picklist"></div>
+        <div class="pick-select"><select id="pickselect" aria-label="Style"></select></div>
+      </div>
+      <div class="doc">
+        <div class="doc-bar"><span class="label" id="doclabel">Roblox style</span><button class="btn btn-main" id="doccopy" data-label="Copy prompt">Copy prompt</button></div>
+        <pre id="doc"></pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="next">
+    <div class="sec-head">
+      <h2>What I said <em>next</em></h2>
+      <p>The first versions never land. These two messages did most of the work.</p>
+    </div>
+    <div class="next">
+      <div class="quote">
+        <p class="when">When it comes back plain</p>
+        <blockquote id="f1">This is too bare bones. Make it more comprehensive and more impressive: show the style in its full capacity, with a rich room, real lighting and small details that move.</blockquote>
+        <button class="btn btn-quiet" data-copy="f1" data-style="followup-plain" data-label="Copy message">Copy message</button>
+      </div>
+      <div class="quote">
+        <p class="when">When you want the next style to match</p>
+        <blockquote id="f2">Keep the exact same framing, timeline and camera, and only change the style to: [new style].</blockquote>
+        <button class="btn btn-quiet" data-copy="f2" data-style="followup-match" data-label="Copy message">Copy message</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>Ten styles, one scene, all drawn by Claude in code and rendered frame by frame. The prompts are free to use.</footer>
+</main>
+
+<script>
+const STYLES = [
+  {id:"roblox", name:"Roblox style", kind:"3D", line:"Roblox-style 3D: a blocky avatar, smooth plastic materials, and the room built like a Roblox game map. No logos."},
+  {id:"silhouette", name:"Silhouette", kind:"2D", line:"Silhouette: the whole room as layered dark silhouettes against a huge glowing sunset window, with haze between the layers for depth."},
+  {id:"pixel", name:"Pixel art", kind:"2D", line:"Pixel art: a real limited palette, dithering, crisp pixels on a fixed grid, and motion that steps at 8 frames a second."},
+  {id:"rubberhose", name:"Rubber hose", kind:"2D", line:"1930s rubber hose cartoon: black and white, ink lines, film grain and flicker, and everything in the room bounces to the beat."},
+  {id:"papercut", name:"Paper cutout", kind:"2D", line:"Paper cutout: layered cut paper with visible paper texture, soft shadows between the layers and slightly uneven hand-cut edges."},
+  {id:"kurz", name:"Flat vector", kind:"2D", line:"Flat vector like a Kurzgesagt video: rich gradients, glows, rim light and lots of tiny details."},
+  {id:"lowpoly", name:"Low poly 3D", kind:"3D", line:"Low poly 3D: faceted, flat-shaded shapes, a warm sunset palette and soft shadows."},
+  {id:"voxel", name:"Voxel", kind:"3D", line:"Voxel: everything built from little cubes, including the city outside, with soft sunset light and shadows."},
+  {id:"brick", name:"Brick toy", kind:"3D", line:"Brick toy: everything built from toy bricks with studs, and the character as a minifigure. No logos."},
+  {id:"chibi", name:"3D toy", kind:"3D", line:"3D toy like a Pixar short: soft rounded shapes, big glossy eyes, soft warm light and cosy detail."}
+];
+
+const BASE = `Scene: a young person's bedroom at golden hour. A big window behind them, left of centre, with a city skyline and an orange-pink sunset. A desk on the right with a glowing laptop and a desk lamp. A potted plant, a shelf with books and small objects, a poster on the wall, the edge of a bed on the left, and a rug on the floor. Warm sunset light from the window, cooler fill light.
+
+Character: a young person in a mustard-yellow hoodie, blue jeans, white sneakers and brown hair. Full body, standing in the middle of the rug, about half the frame's height.
+
+What they do (in seconds, then it loops):
+0-2: idle, breathing, a blink at 1.2.
+2-4: waves at the viewer, the hand swings 3 times.
+4-5: surprised. A "!" pops above their head, a little jump, eyes wide.
+5-7.5: laughs. Happy closed eyes, mouth open, small bounces.
+7.5-10: settles back to idle, a blink at 9.
+Ease in and out. They're never frozen.
+
+Camera: a slow, gentle sway and zoom across the 10 seconds.
+
+Living world: at least three things move besides the character, like curtains swaying, the laptop screen flickering, dust in the light beam, birds or clouds outside, plant leaves or the lamp's glow. Do them in the style's own way.
+
+No text anywhere in the scene except the "!".
+
+The bar: it should look like a real, finished piece in this style, the way its best artists would make it, not a demo. Rich environment, real lighting, depth, texture and small living details.`;
+
+const HEAD = "Make a 10-second looping animation in this style: ";
+const tech = s => s.kind === "3D" ? "three.js" : "the canvas 2D API";
+const middle = s => `\n\nBuild it as one HTML file that plays in the browser, 1080x1080, using ${tech(s)}.\n\n`;
+const fullPrompt = s => HEAD + s.line + middle(s) + BASE;
+const pad = n => String(n).padStart(2, "0");
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5A1 1 0 0 0 9.5 2.5H3.5A1 1 0 0 0 2.5 3.5V9.5A1 1 0 0 0 3.5 10.5H5.5"/></svg>';
+
+/* Copy in place. The page never scrolls: the button itself says what happened.
+   1) the classic copy command, run inside the tap (works in most in-app browsers and frames)
+   2) the clipboard API
+   3) if both are refused, the text right next to the button is shown and selected */
+function selectNode(el){ const r=document.createRange(); r.selectNodeContents(el); const s=getSelection(); s.removeAllRanges(); s.addRange(r); }
+function legacyCopy(text){
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.setAttribute("readonly", "");
+  ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;font-size:16px";
+  document.body.appendChild(ta);
+  const keep = getSelection().rangeCount ? getSelection().getRangeAt(0) : null;
+  ta.focus({preventScroll:true}); ta.select(); ta.setSelectionRange(0, text.length);
+  let ok = false; try { ok = document.execCommand("copy"); } catch(e) { ok = false; }
+  ta.remove();
+  if (keep){ const s = getSelection(); s.removeAllRanges(); s.addRange(keep); } else getSelection().removeAllRanges();
+  return ok;
+}
+const CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+function copyText(btn, text, nearEl){
+  const label = btn.dataset.label;
+  const reset = () => { btn.innerHTML = (btn.dataset.icon ? ICON : "") + label; btn.classList.remove("ok"); };
+  const done = () => { try { window.gtag && gtag("event", "copy_prompt", { style: btn.dataset.style || "" }); } catch(e) {} btn.innerHTML = CHECK + "Copied"; btn.classList.add("ok"); clearTimeout(btn._t); btn._t = setTimeout(reset, 1800); };
+  const fail = () => {
+    if (nearEl){ nearEl.hidden = false; selectNode(nearEl); }
+    btn.innerHTML = "Press and hold the text to copy"; clearTimeout(btn._t); btn._t = setTimeout(reset, 3200);
+  };
+  if (legacyCopy(text)) return done();
+  try { const p = navigator.clipboard && navigator.clipboard.writeText(text); if (p) p.then(done, fail); else fail(); }
+  catch(e){ fail(); }
+}
+
+/* tiles */
+const grid = document.getElementById("grid");
+const vids = [];
+STYLES.forEach((s, i) => {
+  const t = document.createElement("article"); t.className = "tile";
+  const m = document.createElement("button"); m.className = "media"; m.setAttribute("aria-label", "Pause " + s.name);
+  const v = document.createElement("video");
+  v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none"; v.poster = "img/" + s.id + ".jpg";
+  v.dataset.src = "vid/" + s.id + ".mp4"; v.setAttribute("aria-hidden", "true");
+  m.append(v);
+  m.addEventListener("click", () => {
+    if (!v.src) v.src = v.dataset.src;
+    if (v.paused){ v.play().catch(()=>{}); v._user = false; m.setAttribute("aria-label", "Pause " + s.name); }
+    else { v.pause(); v._user = true; m.setAttribute("aria-label", "Play " + s.name); }
+  });
+  const top = document.createElement("div"); top.className = "tile-top";
+  const n = document.createElement("span"); n.className = "num"; n.textContent = pad(i + 1);
+  const h = document.createElement("h3"); h.textContent = s.name;
+  const k = document.createElement("span"); k.className = "kind"; k.textContent = s.kind;
+  top.append(n, h, k);
+  const p = document.createElement("p"); p.textContent = s.line;
+  const b = document.createElement("button"); b.className = "btn btn-quiet"; b.dataset.label = "Copy prompt"; b.dataset.icon = "1";
+  b.innerHTML = ICON + "Copy prompt"; b.dataset.style = s.id;
+  const own = document.createElement("pre"); own.className = "own"; own.textContent = fullPrompt(s); own.hidden = true;
+  b.addEventListener("click", () => { choose(i); copyText(b, fullPrompt(s), own); });
+  t.append(m, top, p, b, own); grid.append(t); vids.push(v);
+});
+
+if (!reduced && "IntersectionObserver" in window){
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting){ if (!v.src) v.src = v.dataset.src; if (!v._user) v.play().catch(()=>{}); }
+    else if (v.src) v.pause();
+  }), {rootMargin:"150px 0px", threshold:0.35});
+  vids.forEach(v => io.observe(v));
+}
+
+/* prompt document */
+const docEl = document.getElementById("doc");
+const list = document.getElementById("picklist");
+const sel = document.getElementById("pickselect");
+const docLabel = document.getElementById("doclabel");
+let current = 0;
+STYLES.forEach((s, i) => {
+  const b = document.createElement("button"); b.type = "button";
+  b.innerHTML = '<span class="n"></span><span></span>';
+  b.firstChild.textContent = pad(i + 1); b.lastChild.textContent = s.name;
+  b.addEventListener("click", () => choose(i)); list.append(b);
+  const o = document.createElement("option"); o.value = i; o.textContent = pad(i + 1) + "  " + s.name; sel.append(o);
+});
+sel.addEventListener("change", () => choose(+sel.value));
+function choose(i){
+  current = i; const s = STYLES[i];
+  [...list.children].forEach((b, j) => b.setAttribute("aria-pressed", j === i ? "true" : "false"));
+  sel.value = i; docLabel.textContent = s.name; document.getElementById("doccopy").dataset.style = s.id;
+  docEl.textContent = "";
+  const mk = document.createElement("mark"); mk.textContent = s.line;
+  docEl.append(document.createTextNode(HEAD), mk, document.createTextNode(middle(s) + BASE));
+}
+choose(0);
+document.getElementById("doccopy").addEventListener("click", e => copyText(e.currentTarget, fullPrompt(STYLES[current]), docEl));
+document.querySelectorAll("[data-copy]").forEach(b => {
+  const el = document.getElementById(b.dataset.copy);
+  b.addEventListener("click", () => copyText(b, el.textContent, el));
+});
+
+/* hero: one style per second on the shared timeline */
+const hero = document.getElementById("hero"), head = document.getElementById("head");
+const hnum = document.getElementById("hnum"), hname = document.getElementById("hname"), htc = document.getElementById("htc");
+const beats = [...document.querySelectorAll(".beat")], tog = document.getElementById("htoggle");
+const PAUSE = tog.innerHTML, PLAY = '<svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M4 2.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L4.9 1.7a.6.6 0 0 0-.9.5z"/></svg>';
+let last = -1;
+function paint(){
+  const t = (hero.currentTime || 0) % 10;
+  head.style.left = (t / 10 * 100) + "%";
+  const idx = Math.min(9, Math.floor(t));
+  if (idx !== last){ last = idx; hnum.textContent = pad(idx + 1); hname.textContent = STYLES[idx].name; }
+  const f = Math.floor((t % 1) * 30);
+  htc.textContent = "00:" + pad(Math.floor(t)) + ":" + pad(f);
+  beats.forEach(b => b.classList.toggle("on", t >= +b.dataset.a && t < +b.dataset.b));
+  requestAnimationFrame(paint);
+}
+requestAnimationFrame(paint);
+function setTog(){ const p = hero.paused; tog.innerHTML = p ? PLAY : PAUSE; tog.setAttribute("aria-label", p ? "Play" : "Pause"); }
+tog.addEventListener("click", () => { if (hero.paused) hero.play().catch(()=>{}); else hero.pause(); });
+hero.addEventListener("play", setTog); hero.addEventListener("pause", setTog);
+if (reduced){ hero.removeAttribute("autoplay"); hero.pause(); }
+setTog();
+</script>
+
+</body>
+</html>
