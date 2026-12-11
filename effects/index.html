@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Ten web effects Claude built, one prompt each, with the exact prompt for every one. Copy a prompt, paste it into Claude, make it yours.">
+<meta name="theme-color" content="#0b0c0e">
+<link rel="canonical" href="https://akshaychintalapati.com/posts/effects/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://akshaychintalapati.com/posts/effects/">
+<meta property="og:title" content="10 beautiful styles you can ask Claude for your website">
+<meta property="og:description" content="The exact prompt behind each one. Copy it, paste it into Claude, swap in your own brand.">
+<meta property="og:image" content="https://akshaychintalapati.com/posts/effects/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-61SVW4TL71"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-61SVW4TL71');</script>
+<title>10 beautiful styles you can ask Claude for your website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Same screening-room look as the other /posts/ pages: dark, so the ten pages carry the colour. */
+:root{
+  --bg:#0b0c0e; --surface:#14161a; --surface-2:#1b1e23; --line:rgba(236,238,242,.10); --line-2:rgba(236,238,242,.18);
+  --ink:#eceef2; --muted:#9298a3; --dim:#60666f; --mustard:#e9b52f; --mustard-ink:#191305;
+  --serif:"Newsreader",ui-serif,Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-weight:400;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,5.6vw,82px);line-height:.98;letter-spacing:-.025em}
+h1 em,h2 em{font-style:italic;color:var(--mustard)}
+h2{font-size:clamp(36px,4.4vw,60px);line-height:1;letter-spacing:-.02em}
+p{margin:0}
+.lede{font-size:clamp(18px,1.5vw,21px);color:var(--muted);max-width:38ch;line-height:1.45}
+
+.btn{font:500 14px/1 var(--mono);letter-spacing:.04em;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:46px;padding:0 20px;border-radius:10px;cursor:pointer;text-decoration:none;
+  transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .12s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.media:focus-visible,summary:focus-visible,.toggle:focus-visible{outline:2px solid var(--mustard);outline-offset:3px}
+.btn-main{background:var(--mustard);color:var(--mustard-ink);border:1px solid var(--mustard)}
+.btn-main:hover{background:#f4c445;border-color:#f4c445}
+.btn-quiet{background:transparent;color:var(--ink);border:1px solid var(--line-2)}
+.btn-quiet:hover{background:var(--surface-2);border-color:rgba(236,238,242,.32)}
+.btn.ok{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn svg{width:15px;height:15px;flex:none}
+
+/* hero: the ten pages, one per second */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,6vw,96px);align-items:center;padding-block:56px}
+.hero-copy{display:flex;flex-direction:column;gap:28px;min-width:0}
+.hero-copy .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+.monitor{display:flex;flex-direction:column;gap:14px;width:min(380px,calc((100svh - 190px) * 9 / 16));min-width:260px}
+.screen{position:relative;aspect-ratio:9/16;max-width:100%;border-radius:22px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
+.screen video{display:block;width:100%;height:100%;object-fit:cover}
+.readout{display:flex;align-items:center;gap:14px}
+.readout .num{font:500 13px var(--mono);color:var(--dim);min-width:2ch}
+.readout .name{font-size:24px;line-height:1.1;flex:1;min-width:0}
+.toggle{width:36px;height:36px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.toggle:hover{background:var(--surface-2)}
+.toggle svg{width:14px;height:14px}
+.segs{display:flex;gap:4px}
+.segs i{flex:1;height:2px;border-radius:1px;background:var(--line-2);transition:background-color .2s}
+.segs i.on{background:var(--mustard)}
+
+/* the ten */
+section{padding-block:clamp(56px,9vw,120px)}
+.sec-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(32px,5vw,56px)}
+.sec-head p{color:var(--muted);max-width:46ch}
+.list{border-top:1px solid var(--line)}
+.fx{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);grid-template-areas:"media body" "media prompt";
+  column-gap:clamp(28px,5vw,64px);row-gap:22px;align-items:start;padding-block:clamp(36px,5vw,56px);border-bottom:1px solid var(--line)}
+.media{grid-area:media;position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--surface);border:1px solid var(--line);padding:0;cursor:pointer}
+.media video{display:block;width:100%;height:100%;object-fit:cover}
+.body{grid-area:body;display:flex;flex-direction:column;gap:14px;min-width:0}
+.meta{display:flex;align-items:baseline;gap:14px;font:400 12px var(--mono);color:var(--dim);letter-spacing:.04em}
+.meta .num{font-weight:500}
+.fx h3{font-size:clamp(28px,2.6vw,38px);line-height:1.05;letter-spacing:-.01em}
+.fx .what{color:var(--muted);font-size:18px;max-width:44ch}
+.body .btn{align-self:flex-start;margin-top:4px}
+.prompt{grid-area:prompt;min-width:0}
+.prompt summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:500 13px var(--mono);letter-spacing:.04em;color:var(--muted);padding:6px 0}
+.prompt summary::-webkit-details-marker{display:none}
+.prompt summary svg{width:12px;height:12px;transition:transform .2s var(--ease)}
+.prompt[open] summary svg{transform:rotate(90deg)}
+.prompt pre{margin:10px 0 0;white-space:pre-wrap;word-break:break-word;background:var(--surface);border-radius:12px;padding:20px 22px;
+  font:400 14px/1.75 var(--mono);color:#c9cdd4;max-width:78ch}
+
+footer{border-top:1px solid var(--line);padding-block:28px 44px;font:400 12px/1.7 var(--mono);color:var(--dim);letter-spacing:.02em;display:flex;flex-direction:column;gap:6px}
+footer a{color:var(--muted)}
+
+@media (prefers-reduced-motion:no-preference){
+  [data-enter]{opacity:0;transform:translateY(14px);animation:enter .9s var(--ease) forwards}
+  [data-enter="2"]{animation-delay:.12s}
+  @keyframes enter{to{opacity:1;transform:none}}
+}
+@media (min-width:900px){
+  .prompt summary{display:none}
+  .prompt pre{margin-top:0}
+}
+@media (max-width:899px){
+  .hero{grid-template-columns:1fr;min-height:0;padding-block:40px 8px;gap:32px}
+  .monitor{width:min(300px,72vw);min-width:0}
+  .sec-head{grid-template-columns:1fr;gap:14px}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .fx{grid-template-columns:minmax(0,40%) minmax(0,1fr);grid-template-areas:"media body" "prompt prompt";column-gap:16px;row-gap:14px;padding-block:28px}
+  .media{border-radius:12px}
+  .body{gap:10px}
+  .fx h3{font-size:25px}
+  .fx .what{font-size:15.5px;line-height:1.42}
+  .body .btn{align-self:stretch;padding:0 12px;margin-top:2px}
+  .prompt pre{padding:16px;font-size:13px;line-height:1.7}
+  .hero-copy .btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="hero-copy" data-enter>
+      <div class="label">The prompts behind the video</div>
+      <h1>Ten beautiful styles you can ask Claude for <em>your website.</em></h1>
+      <p class="lede">Each one is a real web page Claude wrote from a single prompt. Copy a prompt, paste it into Claude, and swap in your own brand.</p>
+      <div class="actions"><a class="btn btn-main" href="#effects">See the prompts</a></div>
+    </div>
+    <div class="monitor" data-enter="2">
+      <div class="screen"><video id="hero" src="vid/hero.mp4" poster="img/smoke.jpg" muted loop playsinline autoplay preload="auto" aria-label="All ten effects, one per second"></video></div>
+      <div class="readout">
+        <span class="num" id="hnum">01</span><span class="name" id="hname">Smoke trail</span>
+        <button class="toggle" id="htoggle" aria-label="Pause"><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3" height="10" rx="1"/><rect x="8" y="2" width="3" height="10" rx="1"/></svg></button>
+      </div>
+      <div class="segs" id="segs" aria-hidden="true"></div>
+    </div>
+  </header>
+
+  <section id="effects">
+    <div class="sec-head">
+      <h2>The ten <em>prompts</em></h2>
+      <p>Each is the exact prompt that built the page in the video. The brands in them are made up, so keep the effect and change the rest to yours.</p>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <footer>
+    <span>Ten pages, each written by Claude from one prompt and recorded at phone size. The photos and video inside them are free-licence, from Wikimedia Commons and Unsplash. The prompts are free to use.</span>
+    <span><a href="/posts/">More prompts from my videos</a></span>
+  </footer>
+</main>
+
+<script>
+const FX = [
+  {id:"smoke",     name:"Smoke trail",  kind:"WebGL shader", what:"Steam curls up off a latte, and your finger nudges it aside."},
+  {id:"holo",      name:"Holo card",    kind:"HTML + CSS",   what:"A foil trading card tilts toward your finger and flips over when you swipe."},
+  {id:"globe",     name:"3D globe",     kind:"three.js",     what:"Flights arc between real airports on a dotted globe you can flick to spin."},
+  {id:"glass",     name:"Liquid glass", kind:"WebGL shader", what:"An Apple-style glass pill bends the big type under it as you drag."},
+  {id:"cloth",     name:"Cloth photo",  kind:"three.js",     what:"A printed linen hanging swings when you grab it, then settles."},
+  {id:"videotext", name:"Video text",   kind:"Canvas",       what:"Surf video plays inside the words. Hold a letter to dive into it."},
+  {id:"gravity",   name:"Gravity page", kind:"Matter.js",    what:"Flip one switch and the whole page falls into a pile you can throw around."},
+  {id:"spotlight", name:"Spotlight",    kind:"WebGL shader", what:"Your finger is a torch that finds a painting hidden in the dark."},
+  {id:"tunnel",    name:"Photo tunnel", kind:"three.js",     what:"Swipe to fly down a tunnel lined with a year of photos."},
+  {id:"robot",     name:"Cursor robot", kind:"three.js",     what:"A little 3D robot watches your finger and waves when you tap its face."}
+];
+const PROMPTS = ["Build the mobile homepage of a made-up coffee roaster called KILN: nav (wordmark, Shop, Cafés, Bag), a big serif headline \"Slow roast. Hot pour.\", a \"Shop the beans\" button, a product line (Ember Blend, $19) and a dark full-bleed photo of a latte being poured, with a deeper shadow behind the cup. Over it, draw real steam in a full-resolution WebGL fragment shader (no grid, so no blocky cells): a few thin, translucent wisps rise slowly off the coffee surface, curl lazily as they climb (domain-warped noise), break into pieces and fade out well below the headline. Warm, a little brighter toward a light behind the cup, never more than 60% opaque. My finger only nudges it gently: the wisps bend aside where it passes and the nudge drifts upward with the steam.", "Build the mobile product page of a made-up collectible photo-card shop called lumen, on a dark warm stage so the foil pops: a slim brand bar (logo, Vault, Bag), one short line (\"Northern Lights · Holo rare 012/150\"), then the card as the hero, about 80% of the screen width and centred, and a compact row at the bottom ($24, \"Flip\", \"Add to bag\"). The card is a holo rare: an aurora photo in a silver frame, a title bar (\"Aurora, No. 012\"), a caption and \"Holo rare · 012/150\"; its back is a lumen logo on a fine guilloche pattern. Drag on it and it tilts hard toward your finger (about 25 degrees each way) on a spring: a bright rainbow band, glitter and the iridescent border sweep across with the angle (colour-dodge, not a flat overlay), a white glare follows your finger, a soft shadow on the floor slides the other way, and a blurred rainbow glow behind the card shifts colour. Swipe fast sideways and it flips over with that momentum to show the back, foil streaking as it turns edge-on. Plain HTML, CSS and JS, no libraries.", "Build the mobile homepage of a made-up airline called NORTHLINE on a deep navy page: nav (wordmark with a small amber plane, Flights, Miles, Sign in), eyebrow \"182 routes · 6 hubs\", headline \"Every city, one night away.\", and a From/To search bar with an amber \"Find flights\" button at the bottom. The hero is a big 3D globe in three.js: land drawn as thousands of small dots sampled from real world map data (world-atlas), a dark ocean with a soft blue atmosphere glow at the edge, real airports as small lights with pulsing rings on the 6 hubs, and 40+ amber flight paths arching between real airport pairs, each with a glowing head and fading tail running along it on a loop. Drag to spin it hard with inertia (a flick coasts for a second or two before it settles back to a slow turn). Every grab and fast spin launches a burst of new flights from the cities facing me, and the routes glow brighter and run faster while it spins.", "Build a minimal, clean mobile homepage for a made-up glass studio called pane, so the glass itself is the star: a plain cool light-grey page, a tiny \"pane\" wordmark at the top and nothing else in the chrome, and one huge bold black line, \"Look closer\", set across the full width with the full stop as a vivid orange disc. Paint the page into a texture and draw ONE Apple-style liquid-glass pill (about 60% of the width) over it in a WebGL fragment shader: it magnifies what is under its middle, bends the letters hard at its rounded edges (sampling from just outside the rim), with a faint red/blue colour fringe only at the rim, a bright highlight along the lit edge, a thin grey edge so it reads on a light page, and a soft shadow beneath. I drag it slowly across the type; it follows on a soft spring and squashes a little when moved fast. No photo, no cards, no tab bar.", "Build the product page of a made-up shop for printed linen wall hangings called Linnea, on a warm linen-coloured page: nav (Linnea, Prints, Studio, Cart), serif headline \"Hang a view you can touch.\", the hanging itself in the middle, then \"Lysefjord, 70 × 100 cm, oak rod, $120\", two colour swatches and \"Add to cart\". The hanging is a real cloth simulation in three.js: a grid of particles with verlet physics and distance constraints, top edge pinned under an oak rod, a fjord photo as its texture, a linen weave bump map, plain unprinted linen on the back side, soft directional light so folds read, and a faint shadow on the wall behind. A gentle breeze keeps it alive. Grab it anywhere with your finger to pull and swing it; let go and it swings back and settles.", "Build the mobile homepage of a made-up sunrise surf camp called Dawn Patrol on a warm off-white page: nav (logo, Camps, Boards, Book), eyebrow \"Sunrise surf camps · Gold Coast\", then the words DAWN and PATROL set huge in a heavy extra-condensed font, each stretched to the full width, with surf video playing inside the letters (canvas: draw the text, then the video with source-in). Use a high-motion stretch: white water rolling in and a surfer catching a wave, cropped so the letters are full of moving foam, not sky. Under it a short line and two buttons (\"Book a week · $890\", \"Watch the film\"). Press and hold on a letter: zoom into the thickest part of that stroke until the video fills the whole screen (the nav turns white, the rest fades); let go and it folds back into the words. Spring the zoom so it feels physical.", "Build the mobile homepage of a made-up Lisbon brand and motion studio called loose® on a warm off-white page: logo, a small \"Gravity\" toggle top right, a mono eyebrow, the headline \"We make brands that move.\" in a heavy grotesk (each word its own block, \"move.\" in orange italic), service pills (Branding, Motion, Web, Packaging, 3D), two case-study cards with real photos, a \"Start a project →\" button and a round lime \"EST. 2019 LISBON\" sticker. When I flip the Gravity toggle, every element becomes a physics body (Matter.js) at its exact place and size, and the whole page falls into a pile at the bottom with real bounce and spin. Then I can grab anything from the pile and throw it; a held item passes through the others so I can pull it out cleanly.", "Build the mobile page of a made-up museum, Halden Museum, for its \"Late Fridays\" torchlight nights: nav (wordmark, Visit, Collection, Tickets), gold eyebrow \"Late Fridays · 19:00 – 23:00\", serif headline \"The museum, by torchlight.\", one framed old-master portrait (public-domain Vermeer) on a deep green museum wall, a room label and a \"Book late entry · €18\" button. The room is almost pitch dark and the painting is invisible until the beam finds it. My finger is a torch: a warm, soft-edged beam (sitting a little above the finger so the finger never covers it) that lags slightly behind my hand like a real light. Light it properly in a WebGL shader: falloff, a hot centre, a faint spill on the wall, the canvas weave and gilt frame catching the light, a small varnish sheen, and dust drifting through the beam.", "Build the mobile homepage of a made-up photo-book company called Kept. on a warm cream page: a plain header (wordmark, Books, Prints, Sign in), then a full-screen three.js tunnel whose four walls are lined with a year of photos printed with thin white borders, fading into a cream mist in the distance. The headline sits at the vanishing point: \"Photo books / Fly back through your year.\" Scrolling (swiping up) flies you down the tunnel with momentum that eases off; the tunnel loops forever, the camera sways a little and banks with speed, and a small pill counts up \"March · photo 250 of 1,204\" as you go. A dark \"Make your 2026 book · from $49\" button at the bottom.", "Build the mobile product page for a made-up desk robot, Pip by nomi, on a soft sage-grey backdrop: nav (wordmark, Pip, Store, Bag), eyebrow \"Meet Pip · desk companion\", a rounded heavy headline \"It looks up when you do.\" with \"you do.\" in tangerine, feature chips, \"$249 · Ships in March\" and a \"Pre-order Pip\" button. In the middle, a 3D robot of your own design in three.js: a soft off-white plastic pebble body with a tangerine ring, a rounded head with a glossy black glass face screen and two glowing pill eyes, tangerine ear pods and an antenna. Studio lighting (room environment reflections, soft shadow on the floor). It follows my finger: the eyes dart there first, the head follows a beat later with a small overshoot, the body turns a little after that, and the antenna wobbles from the motion. It blinks on its own. Tap its face and the eyes turn into happy ^ ^ arcs while it waves."];
+
+const pad = n => String(n).padStart(2, "0");
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wide = window.matchMedia("(min-width: 900px)").matches;
+const ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5A1 1 0 0 0 9.5 2.5H3.5A1 1 0 0 0 2.5 3.5V9.5A1 1 0 0 0 3.5 10.5H5.5"/></svg>';
+const CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+const CHEV = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg>';
+
+/* Copy in place (same as /posts/styles/):
+   1) the classic copy command inside the tap (works in most in-app browsers)
+   2) the clipboard API
+   3) if both are refused, open the prompt and select it so a long press copies it */
+function selectNode(el){ const r=document.createRange(); r.selectNodeContents(el); const s=getSelection(); s.removeAllRanges(); s.addRange(r); }
+function legacyCopy(text){
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.setAttribute("readonly", "");
+  ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;font-size:16px";
+  document.body.appendChild(ta);
+  const keep = getSelection().rangeCount ? getSelection().getRangeAt(0) : null;
+  ta.focus({preventScroll:true}); ta.select(); ta.setSelectionRange(0, text.length);
+  let ok = false; try { ok = document.execCommand("copy"); } catch(e) { ok = false; }
+  ta.remove();
+  if (keep){ const s = getSelection(); s.removeAllRanges(); s.addRange(keep); } else getSelection().removeAllRanges();
+  return ok;
+}
+function copyText(btn, text, details, pre){
+  const label = btn.dataset.label;
+  const reset = () => { btn.innerHTML = ICON + label; btn.classList.remove("ok"); };
+  const done = () => { try { window.gtag && gtag("event", "copy_prompt", { style: btn.dataset.style || "" }); } catch(e) {} btn.innerHTML = CHECK + "Copied"; btn.classList.add("ok"); clearTimeout(btn._t); btn._t = setTimeout(reset, 1800); };
+  const fail = () => {
+    details.open = true; selectNode(pre);
+    btn.innerHTML = "Press and hold the text to copy"; clearTimeout(btn._t); btn._t = setTimeout(reset, 3200);
+  };
+  if (legacyCopy(text)) return done();
+  try { const p = navigator.clipboard && navigator.clipboard.writeText(text); if (p) p.then(done, fail); else fail(); }
+  catch(e){ fail(); }
+}
+
+/* the ten rows */
+const list = document.getElementById("list");
+const vids = [];
+FX.forEach((s, i) => {
+  const row = document.createElement("article"); row.className = "fx"; row.id = s.id;
+  const m = document.createElement("button"); m.className = "media"; m.type = "button"; m.setAttribute("aria-label", "Pause " + s.name);
+  const v = document.createElement("video");
+  v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none"; v.poster = "img/" + s.id + ".jpg";
+  v.dataset.src = "vid/" + s.id + ".mp4"; v.setAttribute("aria-hidden", "true");
+  m.append(v);
+  m.addEventListener("click", () => {
+    if (!v.src) v.src = v.dataset.src;
+    if (v.paused){ v.play().catch(()=>{}); v._user = false; m.setAttribute("aria-label", "Pause " + s.name); }
+    else { v.pause(); v._user = true; m.setAttribute("aria-label", "Play " + s.name); }
+  });
+
+  const body = document.createElement("div"); body.className = "body";
+  const meta = document.createElement("div"); meta.className = "meta";
+  const n = document.createElement("span"); n.className = "num"; n.textContent = pad(i + 1);
+  const k = document.createElement("span"); k.textContent = s.kind;
+  meta.append(n, k);
+  const h = document.createElement("h3"); h.textContent = s.name;
+  const p = document.createElement("p"); p.className = "what"; p.textContent = s.what;
+  const b = document.createElement("button"); b.type = "button"; b.className = "btn btn-quiet"; b.dataset.label = "Copy prompt"; b.dataset.style = s.id;
+  b.innerHTML = ICON + "Copy prompt";
+  body.append(meta, h, p, b);
+
+  const d = document.createElement("details"); d.className = "prompt"; if (wide) d.open = true;
+  const sum = document.createElement("summary"); sum.innerHTML = CHEV + "Read the prompt";
+  const pre = document.createElement("pre"); pre.textContent = PROMPTS[i];
+  d.append(sum, pre);
+  b.addEventListener("click", () => copyText(b, PROMPTS[i], d, pre));
+
+  row.append(m, body, d); list.append(row); vids.push(v);
+});
+
+if (!reduced && "IntersectionObserver" in window){
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting){ if (!v.src) v.src = v.dataset.src; if (!v._user) v.play().catch(()=>{}); }
+    else if (v.src) v.pause();
+  }), {rootMargin:"150px 0px", threshold:0.35});
+  vids.forEach(v => io.observe(v));
+}
+
+/* hero: one page per second */
+const hero = document.getElementById("hero"), segs = document.getElementById("segs");
+const hnum = document.getElementById("hnum"), hname = document.getElementById("hname"), tog = document.getElementById("htoggle");
+FX.forEach(() => segs.append(document.createElement("i")));
+const segEls = [...segs.children];
+const PAUSE = tog.innerHTML, PLAY = '<svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M4 2.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L4.9 1.7a.6.6 0 0 0-.9.5z"/></svg>';
+let last = -1;
+function paint(){
+  const t = (hero.currentTime || 0) % 10;
+  const idx = Math.min(9, Math.floor(t));
+  if (idx !== last){
+    last = idx; hnum.textContent = pad(idx + 1); hname.textContent = FX[idx].name;
+    segEls.forEach((el, j) => el.classList.toggle("on", j === idx));
+  }
+  requestAnimationFrame(paint);
+}
+requestAnimationFrame(paint);
+function setTog(){ const p = hero.paused; tog.innerHTML = p ? PLAY : PAUSE; tog.setAttribute("aria-label", p ? "Play" : "Pause"); }
+tog.addEventListener("click", () => { if (hero.paused) hero.play().catch(()=>{}); else hero.pause(); });
+hero.addEventListener("play", setTog); hero.addEventListener("pause", setTog);
+if (reduced){ hero.removeAttribute("autoplay"); hero.pause(); }
+setTog();
+</script>
+
+</body>
+</html>
